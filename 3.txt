@@ -1,0 +1,49 @@
+//3 Implement A* Search algorithm  
+
+def astar_search(graph, start, goal): 
+open_list = [(0, start)] 
+came_from = {} 
+g_score = {start: 0} 
+def heuristic(node): 
+return abs(ord(node) - ord(goal)) 
+while open_list: 
+current_f, current = min(open_list) 
+open_list.remove((current_f, current)) 
+if current == goal: 
+path = [] 
+while current in came_from: 
+                path.append(current) 
+                current = came_from[current] 
+            path.append(start) 
+            return path[::-1] 
+ 
+        for neighbor, cost in graph[current]: 
+            tentative_g = g_score[current] + cost 
+            if neighbor not in g_score or tentative_g < g_score[neighbor]: 
+                came_from[neighbor] = current 
+                g_score[neighbor] = tentative_g 
+                f_score = tentative_g + heuristic(neighbor) 
+                open_list.append((f_score, neighbor)) 
+ 
+    return None 
+ 
+graph = {} 
+num_edges = int(input("Enter the number of edges: ")) 
+for _ in range(num_edges): 
+    u, v, cost = input("Enter an edge (format u v cost): ").split() 
+    cost = int(cost) 
+    if u not in graph: 
+        graph[u] = [] 
+    if v not in graph: 
+        graph[v] = [] 
+    graph[u].append((v, cost)) 
+    graph[v].append((u, cost)) 
+ 
+start = input("Enter the start state: ") 
+goal = input("Enter the goal state: ") 
+path = astar_search(graph, start, goal) 
+if path: 
+    print("Path found:", '->'.join(path)) 
+else: 
+    print("No path found") 
+ 

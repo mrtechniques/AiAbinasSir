@@ -1,0 +1,28 @@
+//10 Build a bot which provides all the information related to text in search box  
+ 
+pip install wikipedia-api 
+ 
+import wikipediaapi 
+ 
+wiki_wiki = wikipediaapi.Wikipedia('<proj_name> (<email_id>)', 'en') 
+ 
+def search_wikipedia(query): 
+    page = wiki_wiki.page(query) 
+    if page.exists(): 
+        summary = page.summary 
+        # Split the summary into words 
+        words = summary.split() 
+        summary = ' '.join(words[:500]) + '...' 
+        return summary 
+    else: 
+        return "No information found for the query." 
+ 
+def bot(): 
+    while True: 
+        query = input("\nEnter text to search (or type 'exit' to quit): ") 
+        if query.lower() == 'exit': 
+            print("Goodbye!") 
+            break 
+result = search_wikipedia(query) 
+print(f"Result for '{query}':\n{result}\n") 
+bot()

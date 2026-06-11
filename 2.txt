@@ -1,0 +1,71 @@
+//2 Implement and Demonstrate Best First Search Algorithm on Missionaries-Cannibals Problems using Python  
+ 
+from queue import PriorityQueue 
+def is_valid(state): 
+    left_m, left_c, boat, right_m, right_c = state 
+    if left_m < 0 or left_c < 0 or right_m < 0 or right_c < 0: 
+        return False 
+    if left_m > 0 and left_c > left_m: 
+        return False 
+    if right_m > 0 and right_c > right_m: 
+        return False 
+    return True 
+def successors(state): 
+    left_m, left_c, boat, right_m, right_c = state 
+    succ_states = [] 
+    if boat == 1: 
+        for m in range(3): 
+            for c in range(3): 
+                if 1 <= m + c <= 2: 
+                    new_state = (left_m - m, left_c - c, 0, right_m + m, right_c + c) 
+                    if is_valid(new_state): 
+                        succ_states.append(new_state) 
+    else: 
+        for m in range(3): 
+            for c in range(3): 
+                if 1 <= m + c <= 2: 
+                    new_state = (left_m + m, left_c + c, 1, right_m - m, right_c - c) 
+                    if is_valid(new_state): 
+                        succ_states.append(new_state) 
+    return succ_states 
+def best_first_search(): 
+    start_state = (3, 3, 1, 0, 0) 
+    goal_state = (0, 0, 0, 3, 3) 
+    frontier = PriorityQueue() 
+    frontier.put((0, start_state)) 
+    came_from = {} 
+    cost_so_far = {} 
+    came_from[start_state] = None 
+    cost_so_far[start_state] = 0 
+    while not frontier.empty(): 
+        current_cost, current_state = frontier.get() 
+        if current_state == goal_state: 
+            path = [] 
+            while current_state is not None: 
+                path.append(current_state) 
+                current_state = came_from[current_state] 
+            path.reverse() 
+            return path 
+        for next_state in successors(current_state): 
+            new_cost = cost_so_far[current_state] + 1 
+            if next_state not in cost_so_far or new_cost < cost_so_far[next_state]: 
+                cost_so_far[next_state] = new_cost 
+                priority = new_cost 
+                frontier.put((priority, next_state)) 
+                came_from[next_state] = current_state 
+    return None 
+def print_solution(path): 
+    if path is None: 
+        print("No solution found.") 
+    else: 
+        print("Solution found!") 
+        for i, state in enumerate(path): 
+            left_m, left_c, boat, right_m, right_c = state 
+            print(f"Step {i}:") 
+            print(f"Left Bank: {left_m} missionaries, {left_c} cannibals") 
+print(f"Boat is {'on the left' if boat == 1 else 'on the right'} bank") 
+print(f"Right Bank: {right_m} missionaries, {right_c} cannibals") 
+print("------------") 
+if __name__ == "__main__": 
+solution_path = best_first_search() 
+print_solution(solution_path)

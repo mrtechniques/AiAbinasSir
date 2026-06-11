@@ -1,0 +1,51 @@
+//1 Implement and Demonstrate Depth First Search Algorithm on Water Jug Problem  
+def is_valid_state(state, max_x, max_y): 
+    x, y = state 
+    return 0 <= x <= max_x and 0 <= y <= max_y 
+ 
+def get_successors(state, max_x, max_y): 
+    x, y = state 
+    successors = [] 
+    successors.append((max_x, y)) 
+    successors.append((x, max_y)) 
+    successors.append((0, y)) 
+    successors.append((x, 0)) 
+    successors.append((max(0, x - (max_y - y)), min(max_y, x + y))) 
+    successors.append((min(max_x, x + y), max(0, y - (max_x - x)))) 
+    valid_successors = [s for s in successors if is_valid_state(s, max_x, max_y)] 
+    return valid_successors 
+ 
+def dfs(initial_state, goal_state, max_x, max_y): 
+    stack = [initial_state] 
+    visited = set() 
+    parent = {initial_state: None} 
+ 
+    while stack: 
+        current_state = stack.pop() 
+        if current_state in visited: 
+            continue 
+        visited.add(current_state) 
+        if current_state[0] == goal_state or current_state[1] == goal_state: 
+            path = [] 
+            while current_state: 
+                path.append(current_state) 
+                current_state = parent[current_state] 
+            path.reverse() 
+            return path 
+        for successor in get_successors(current_state, max_x, max_y): 
+            if successor not in visited: 
+                parent[successor] = current_state 
+                stack.append(successor) 
+    return None 
+ 
+initial_state = (0, 0) 
+goal_state = 1 
+max_x = 7 
+max_y = 2 
+solution_path = dfs(initial_state, goal_state, max_x, max_y) 
+if solution_path: 
+    print("Solution path:") 
+    for state in solution_path: 
+        print(state) 
+else: 
+    print("No solution found.")

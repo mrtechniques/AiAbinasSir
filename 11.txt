@@ -1,0 +1,28 @@
+//11 Implement any Game and demonstrate the Game playing strategies 
+ 
+import random 
+ 
+def hangman(): 
+    words = ['python', 'julia','code', 'programming', 'developer', 'function'] 
+    word = random.choice(words) 
+    display = ['_'] * len(word) 
+    attempts, guessed = 6, set() 
+    print("Welcome to Hangman!\nHint:CS related words") 
+ 
+    while attempts > 0 and '_' in display: 
+        print(' '.join(display), f"\nAttempts left: {attempts}") 
+        guess = input("Guess a letter: ").lower() 
+ 
+        if len(guess) == 1 and guess.isalpha() and guess not in guessed: 
+            guessed.add(guess) 
+            if guess in word: 
+                display = [guess if word[i] == guess else display[i] for i in range(len(word))] 
+            else: 
+                attempts -= 1 
+        else: 
+            print("Invalid or repeated guess.") 
+ 
+    print(f"{'Congratulations!' if '_' not in display else 'Game over!'} The word was: {word}") 
+ 
+# Run the game 
+hangman() 
